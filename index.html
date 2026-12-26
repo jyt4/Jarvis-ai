@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#050b18">
+
+<title>J.A.R.V.I.S.</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#050b18;color:#eaf7ff;
+
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+ min-height:100vh;padding:24px 17px;
+
+ background-image:radial-gradient(ellipse at 50% 20%,#102b4d 0%,#050b18 55%);
+
+}
+
+header{display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-size:23px;letter-spacing:5px;font-weight:800;color:#8bdcff}
+
+.status{font-size:11px;color:#69f5c4;letter-spacing:2px}
+
+.status:before{content:"● ";font-size:9px}
+
+main{max-width:520px;margin:auto}
+
+.clock{text-align:center;margin-top:28px;color:#9abbd4;font-size:13px;letter-spacing:3px}
+
+.time{text-align:center;font-size:38px;font-weight:300;letter-spacing:3px;margin-top:7px}
+
+.orb-area{display:flex;justify-content:center;margin:28px 0}
+
+.orb{
+
+ width:190px;height:190px;border-radius:50%;
+
+ background:radial-gradient(circle at 50% 50%,#c4f7ff 0%,#46c9ff 8%,#0875c7 28%,#062c65 55%,#041326 72%);
+
+ box-shadow:0 0 25px #168bdc,0 0 65px #0875c788,inset 0 0 30px #8deaff;
+
+ animation:pulse 3s ease-in-out infinite;
+
+ position:relative;
+
+}
+
+.orb:after{content:"";position:absolute;inset:-12px;border:1px solid #42baff88;border-radius:50%;box-shadow:0 0 18px #168bdc}
+
+@keyframes pulse{50%{transform:scale(1.045);filter:brightness(1.3)}}
+
+.center{text-align:center}
+
+h2{font-size:13px;letter-spacing:4px;font-weight:600;color:#83d9ff}
+
+.sub{font-size:12px;color:#7796b2;margin-top:8px}
+
+button{
+
+ background:#0c2945;border:1px solid #237db2;color:#c9efff;
+
+ padding:13px 16px;border-radius:12px;font-size:13px;font-weight:600;
+
+ cursor:pointer;
+
+}
+
+button:active{background:#164d75}
+
+.primary{background:#0879b9;color:white;border:0}
+
+.command{display:flex;gap:8px;margin-top:18px}
+
+input{
+
+ min-width:0;flex:1;background:#091a2b;border:1px solid #19466a;
+
+ border-radius:12px;padding:14px;color:white;font-size:14px;outline:none;
+
+}
+
+.panel{
+
+ margin-top:25px;padding:18px;background:#091727dd;
+
+ border:1px solid #183c5b;border-radius:17px;
+
+}
+
+.panel-title{font-size:12px;letter-spacing:2px;color:#80d7ff;margin-bottom:15px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+.tile{
+
+ padding:17px 12px;background:#0b2034;border:1px solid #19415f;
+
+ border-radius:13px;min-height:90px;
+
+}
+
+.tile .emoji{font-size:22px}
+
+.tile strong{display:block;font-size:13px;margin-top:9px}
+
+.tile small{color:#829fb9;font-size:11px}
+
+#response{color:#9bdfff;font-size:13px;line-height:1.5;margin-top:14px;min-height:20px}
+
+.reminder-row{display:flex;gap:8px}
+
+.reminder-row input{width:60%}
+
+#reminders{padding-left:20px;color:#c7eaff;font-size:13px;line-height:2}
+
+footer{text-align:center;color:#496781;font-size:10px;letter-spacing:2px;margin:30px 0 10px}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+ <div class="logo">J.A.R.V.I.S.</div>
+
+ <div class="status">SYSTEM ONLINE</div>
+
+</header>
+
+<div class="clock" id="date">INITIALIZING</div>
+
+<div class="time" id="time">00:00:00</div>
+
+<div class="orb-area"><div class="orb"></div></div>
+
+<div class="center">
+
+ <h2>JUST A RATHER VERY INTELLIGENT SYSTEM</h2>
+
+ <div class="sub" id="listening">Awaiting your command.</div>
+
+ <div class="command">
+
+  <input id="command" placeholder="Type a command..." />
+
+  <button class="primary" onclick="runCommand()">SEND</button>
+
+ </div>
+
+ <div style="margin-top:10px">
+
+  <button onclick="listen()">🎙 ACTIVATE VOICE</button>
+
+ </div>
+
+ <div id="response"></div>
+
+</div>
+
+<section class="panel">
+
+ <div class="panel-title">SYSTEM MODULES</div>
+
+ <div class="grid">
+
+  <div class="tile" onclick="openGmail()">
+
+   <div class="emoji">📧</div>
+
+   <strong>GMAIL</strong><small>Open your inbox</small>
+
+  </div>
+
+  <div class="tile" onclick="showCalendar()">
+
+   <div class="emoji">📅</div>
+
+   <strong>CALENDAR</strong><small>Today's date</small>
+
+  </div>
+
+  <div class="tile" onclick="showReminders()">
+
+   <div class="emoji">🔔</div>
+
+   <strong>REMINDERS</strong><small>Your task list</small>
+
+  </div>
+
+  <div class="tile" onclick="showSystem()">
+
+   <div class="emoji">⚡</div>
+
+   <strong>SYSTEM</strong><small>System information</small>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section class="panel">
+
+ <div class="panel-title">PERSONAL REMINDERS</div>
+
+ <div class="reminder-row">
+
+  <input id="newReminder" placeholder="Add a reminder..." />
+
+  <button class="primary" onclick="addReminder()">ADD</button>
+
+ </div>
+
+ <ul id="reminders"></ul>
+
+</section>
+
+<footer>JARVIS INTERFACE • VERSION 1.0</footer>
+
+</main>
+
+<script>
+
+function updateClock(){
+
+ const now=new Date();
+
+ document.getElementById("time").textContent=
+
+ now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+
+ document.getElementById("date").textContent=
+
+ now.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"}).toUpperCase();
+
+}
+
+setInterval(updateClock,1000);updateClock();
+
+function reply(text){
+
+ document.getElementById("response").textContent=text;
+
+}
+
+function runCommand(){
+
+ const input=document.getElementById("command");
+
+ const cmd=input.value.trim().toLowerCase();
+
+ if(!cmd)return;
+
+ if(cmd.includes("time"))reply("The current time is "+new Date().toLocaleTimeString()+".");
+
+ else if(cmd.includes("date"))reply("Today is "+new Date().toLocaleDateString()+".");
+
+ else if(cmd.includes("gmail")||cmd.includes("email"))openGmail();
+
+ else if(cmd.includes("reminder"))showReminders();
+
+ else if(cmd.includes("calendar"))showCalendar();
+
+ else if(cmd.includes("hello")||cmd.includes("hi"))reply("Hello. JARVIS systems are online.");
+
+ else reply("Command received. More AI features will be added in a future version.");
+
+ input.value="";
+
+}
+
+function openGmail(){
+
+ reply("Opening Gmail. Your inbox is not connected directly to this dashboard.");
+
+ window.open("https://mail.google.com/","_blank");
+
+}
+
+function showCalendar(){
+
+ reply("Today's date: "+new Date().toDateString());
+
+}
+
+function showReminders(){
+
+ document.getElementById("newReminder").focus();
+
+ reply("Your personal reminders are below.");
+
+}
+
+function showSystem(){
+
+ reply("JARVIS interface is running. Voice recognition depends on browser support.");
+
+}
+
+function addReminder(){
+
+ const input=document.getElementById("newReminder");
+
+ const value=input.value.trim();
+
+ if(!value)return;
+
+ const li=document.createElement("li");
+
+ li.textContent=value;
+
+ document.getElementById("reminders").appendChild(li);
+
+ input.value="";
+
+}
+
+function listen(){
+
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+
+  reply("Voice recognition isn't supported in this browser. Please type your command.");
+
+  return;
+
+ }
+
+ const recognition=new SpeechRecognition();
+
+ recognition.lang="en-US";
+
+ recognition.onstart=()=>document.getElementById("listening").textContent="Listening...";
+
+ recognition.onend=()=>document.getElementById("listening").textContent="Awaiting your command.";
+
+ recognition.onresult=(event)=>{
+
+  document.getElementById("command").value=event.results[0][0].transcript;
+
+  runCommand();
+
+ };
+
+ recognition.onerror=()=>reply("Couldn't hear that. Try typing your command.");
+
+ recognition.start();
+
+}
+
+document.getElementById("command").addEventListener("keydown",e=>{
+
+ if(e.key==="Enter")runCommand();
+
+});
+
+</script>
+
+</body>
+
+</html>
